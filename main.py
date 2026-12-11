@@ -65,14 +65,18 @@ else:
         for edge in bucket:
             u = (edge >> 16) & 65535
             v = edge & 65535
-            root_u = u
-            while parent[root_u] != root_u:
-                parent[root_u] = parent[parent[root_u]]
-                root_u = parent[root_u]
-            root_v = v
-            while parent[root_v] != root_v:
-                parent[root_v] = parent[parent[root_v]]
-                root_v = parent[root_v]
+            root_u = parent[u]
+            if root_u != u:
+                while parent[root_u] != root_u:
+                    parent[root_u] = parent[parent[root_u]]
+                    root_u = parent[root_u]
+                parent[u] = root_u
+            root_v = parent[v]
+            if root_v != v:
+                while parent[root_v] != root_v:
+                    parent[root_v] = parent[parent[root_v]]
+                    root_v = parent[root_v]
+                parent[v] = root_v
             if root_u != root_v:
                 if size[root_u] < size[root_v]:
                     root_u, root_v = root_v, root_u
