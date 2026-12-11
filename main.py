@@ -60,7 +60,7 @@ else:
             continue
         # A large bucket whose edges all share one weight needs no sort:
         # any order among equal weights is a valid Kruskal order.
-        if len(bucket) <= 4096 or max(bucket) - min(bucket) >= 4294967296:
+        if len(bucket) <= 4096 or (max(bucket) >> 32) != (min(bucket) >> 32):
             bucket.sort()
         for edge in bucket:
             u = (edge >> 16) & 65535
