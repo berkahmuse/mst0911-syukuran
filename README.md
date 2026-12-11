@@ -40,3 +40,14 @@ Bucketed Kruskal, built to avoid sorting edges the tree never needs:
   Prim implementation on hundreds of seeded random graphs across weight
   regimes (tiny, full 62-bit, 0/max, near 2^53, digit-length mixes),
   plus hand-written edge cases.
+
+## Local timing notes
+
+Variants were benchmarked A/B on the practice input (process CPU time,
+interleaved repetitions on a loaded VM, so treat these as relative):
+plain packed-integer Kruskal sorted every edge up front, while the
+bucketed version only sorts buckets up to the one that completes the
+tree and measured roughly 15-20% less CPU on the practice graph, with
+larger wins on dense graphs where the tree completes in the lightest
+buckets. A pure-Python radix sort and threshold-partition variants were
+both slower and were dropped.
